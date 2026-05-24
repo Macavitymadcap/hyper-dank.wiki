@@ -26,4 +26,4 @@ The Hyper-Dank Project should make active work queryable without parsing Markdow
 
 ## Project management archive
 
-- [hd-0001 GitHub Issue Map](Archive-project-management-hd-0001-github-issue-map.md)
+- [hd-0001 GitHub Issue Map](Archive-project-management-hd-0001-github-issue-map)

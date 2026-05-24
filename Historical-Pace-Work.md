@@ -4,5 +4,5 @@ The old `pace-*` planning files explain how Hyper-Dank evolved from the Walking 
 
 They are historical records. Do not treat them as the active board.
 
-- [Historical Pace Epics](Historical-Pace-Epics.md)
-- [Historical Pace Tickets](Historical-Pace-Tickets.md)
+- [Historical Pace Epics](Historical-Pace-Epics)
+- [Historical Pace Tickets](Historical-Pace-Tickets)

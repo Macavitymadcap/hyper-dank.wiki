@@ -7,15 +7,15 @@ Public product and package documentation lives in the repository and generated d
 
 ## Start here
 
-- [Project Operating Model](Project-Operating-Model.md)
-- [GitHub Projects Workflow](GitHub-Projects-Workflow.md)
-- [Historical Pace Work](Historical-Pace-Work.md)
-- [Architecture Archive](Architecture-Archive.md)
-- [UX and Review Archive](UX-and-Review-Archive.md)
-- [Decision Log](Decision-Log.md)
-- [Consumer Adoption Notes](Consumer-Adoption-Notes.md)
-- [Release and Publishing Notes](Release-And-Publishing-Notes.md)
-- [Maintainer Playbook](Maintainer-Playbook.md)
+- [Project Operating Model](Project-Operating-Model)
+- [GitHub Projects Workflow](GitHub-Projects-Workflow)
+- [Historical Pace Work](Historical-Pace-Work)
+- [Architecture Archive](Architecture-Archive)
+- [UX and Review Archive](UX-and-Review-Archive)
+- [Decision Log](Decision-Log)
+- [Consumer Adoption Notes](Consumer-Adoption-Notes)
+- [Release and Publishing Notes](Release-And-Publishing-Notes)
+- [Maintainer Playbook](Maintainer-Playbook)
 
 ## Boundaries
 
