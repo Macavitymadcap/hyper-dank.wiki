@@ -1,0 +1,72 @@
+# pace-0040: Restore Railway Docker Workspace Build
+
+> Historical archive. GitHub Issues and the Hyper-Dank Project are the operational source of truth for current work.
+
+Source in repository history: [docs/epics/pace-0040.md](https://github.com/Macavitymadcap/hyper-dank/blob/main/docs/epics/pace-0040.md)
+
+---
+
+# pace-0040: Restore Railway Docker Workspace Build
+
+## Header
+
+| Field | Value |
+| --- | --- |
+| Epic | `pace-0040` |
+| Branch | `pace-0040` |
+| Status | Implemented |
+| Theme | Railway Docker hotfix |
+| Ticket Branches | None |
+| Owner | `@Macavitymadcap` |
+| Target PR | [#46](https://github.com/Macavitymadcap/hyper-dank/pull/46) |
+| Last updated | 2026-05-19 |
+
+## Summary
+
+Restore the Railway-style Docker build after the automation workspace package was added to the app
+dependency graph. The Docker install layers must include every workspace package manifest before
+running frozen installs, otherwise clean remote builds can fail before the full source tree is
+copied.
+
+## Goals
+
+- Include the automation package manifest in both Docker install stages.
+- Copy the built automation package output into the runtime image with the other shared packages.
+- Keep the hotfix limited to the Docker deployment path.
+
+## Non-Goals
+
+- No app runtime behaviour changes.
+- No package API changes.
+- No Railway configuration changes.
+- No follow-on ticket branches under this hotfix epic.
+
+## Ticket Plan
+
+| Ticket | Branch | Scope | Acceptance Criteria |
+| --- | --- | --- | --- |
+| None | N/A | Hotfix lands directly on the epic branch | PR merges with branch-flow, title lint, and tests passing |
+
+## Architecture Notes
+
+The Walking Pace app depends on the shared Hyper-Dank workspace packages, including
+`@macavitymadcap/hyper-dank-automation`. The Dockerfile copies package manifests before
+`bun install --frozen-lockfile` so Docker can cache dependency installation. Any workspace package
+listed in the dependency graph must have its manifest present in that layer.
+
+## Integration Plan
+
+- Open this epic branch as a pull request into `main`.
+- Merge the hotfix after CI passes.
+- Close the non-conforming `codex/hotfix-railway-docker-scripts-package` pull request.
+
+## Verification
+
+- `bun run check`
+- `bun run build`
+- `bun run test:healthcheck`
+
+## Assumptions
+
+- `pace-0040` is the next available branch-flow-compliant epic branch number.
+- This hotfix should land independently of broader platform work.

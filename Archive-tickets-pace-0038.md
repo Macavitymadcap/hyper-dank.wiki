@@ -1,0 +1,103 @@
+# pace-0038: Rename Public Package Identities
+
+> Historical archive. GitHub Issues and the Hyper-Dank Project are the operational source of truth for current work.
+
+Source in repository history: [docs/tickets/pace-0038.md](https://github.com/Macavitymadcap/hyper-dank/blob/main/docs/tickets/pace-0038.md)
+
+---
+
+# pace-0038: Rename Public Package Identities
+
+## Header
+
+| Field | Value |
+| --- | --- |
+| Ticket | `pace-0038` |
+| Branch | `pace-0038` |
+| Parent Epic | `pace-0031` |
+| Base Branch | `pace-0031` |
+| Status | Implemented |
+| Theme | Breaking package identity rename |
+| Milestones | 1 implementation slice |
+| Primary stack | Bun workspaces, TypeScript package exports, Markdown docs |
+| Owner | `@Macavitymadcap` |
+| Target PR | [#42](https://github.com/Macavitymadcap/pace-calculator/pull/42) |
+| Last updated | 2026-05-18 |
+
+## Summary
+
+Rename the public Hyper-Dank package identities during this epic so the reusable libraries have the
+right long-term names before downstream apps adopt them more deeply.
+
+## Goals
+
+- Choose and record the final package naming convention for components, database, HTTP, and scripts.
+- Update package `name` fields, workspace dependencies, import examples, docs, compatibility tests,
+  and package README references.
+- Treat the rename as an intentional breaking contract change.
+- Keep source folder names stable unless changing them clearly improves package clarity.
+
+## Non-Goals
+
+- No external registry publication.
+- No consuming-app runtime migration.
+- No unrelated API redesign beyond import/package identity changes.
+
+## Milestones
+
+| # | Commit Theme | Scope | Acceptance Criteria |
+| --- | --- | --- | --- |
+| 1 | `feat!: rename Hyper-Dank packages` | Package names, docs, imports, compatibility fixtures, and release notes | Local package packing and `bun run test:compat` use the new package names throughout |
+
+## Affected Components
+
+| Component / Area | Change Type | Notes | Verification |
+| --- | --- | --- | --- |
+| App composition | Modified | Workspace imports may need updates if the app imports packages by public name | `bun test` |
+| Data layer | Modified | Database package name and README examples change | Package build and compatibility tests |
+| UI components | Modified | Components package name, CSS import path, and examples change | Component tests and compatibility tests |
+| Auth / permissions | N/A | No auth behaviour changes | N/A |
+| Scripts / tooling | Modified | Scripts package name and helper imports change | Script package tests |
+| Deployment | N/A | No hosting changes | N/A |
+| Documentation | Modified | Site, README, architecture, package READMEs, and ticket docs use final names | `bun run check` |
+
+## Rename Flow
+
+```mermaid
+flowchart LR
+  Decision["Final naming convention"] --> Packages["package.json names"]
+  Packages --> Imports["Workspace imports and examples"]
+  Imports --> Compat["Consumer compatibility tests"]
+  Compat --> Docs["Docs and READMEs"]
+  Docs --> Release["Breaking-change PR note"]
+```
+
+## Final Naming Convention
+
+The final public package names use `@macavitymadcap/hyper-dank` for the base package and the
+`@macavitymadcap/hyper-dank-*` convention for focused shared packages:
+
+| Package role | Final package name |
+| --- | --- |
+| Base app/template workspace | `@macavitymadcap/hyper-dank` |
+| UI components and component CSS | `@macavitymadcap/hyper-dank-ui` |
+| Database lifecycle, migrations, and adapter contracts | `@macavitymadcap/hyper-dank-data` |
+| HTTP, form, route parameter, and HTMX response helpers | `@macavitymadcap/hyper-dank-transport` |
+| Bun automation, verification, GitHub, local-server, screenshot, and a11y helpers | `@macavitymadcap/hyper-dank-automation` |
+
+This is a breaking package and import-path change. Alias packages are intentionally out of scope for
+this ticket, so consumers should update package names and imports to the final names before adopting
+the epic.
+
+## Test Matrix
+
+| Area | Test Layer | Expected Coverage |
+| --- | --- | --- |
+| Package builds | Build | All renamed packages emit declarations |
+| Compatibility | Integration | Packed packages import through the new names |
+| Docs | Static checks | Public docs and READMEs no longer mention old package names as current imports |
+| Release semantics | PR review | PR title or footer marks the rename as breaking |
+
+## Assumptions
+
+- Backwards-compatible alias packages are out of scope unless explicitly added before implementation.

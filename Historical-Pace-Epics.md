@@ -1,0 +1,18 @@
+# Historical Pace Epics
+
+- [pace-0003: Epic and Ticket Branch Flow](Archive-epics-pace-0003.md)
+- [pace-0005: Template Developer Experience Foundations](Archive-epics-pace-0005.md)
+- [pace-0012: Workspace Package Extraction](Archive-epics-pace-0012.md)
+- [pace-0013: Campaign Ledger Lessons and Brand Polish](Archive-epics-pace-0013.md)
+- [pace-0017: Railway Healthcheck Hotfix](Archive-epics-pace-0017.md)
+- [pace-0018: Roadmap Metadata Cleanup](Archive-epics-pace-0018.md)
+- [pace-0019: Branch Flow Roadmap Cleanup](Archive-epics-pace-0019.md)
+- [pace-0020: Hyper-Dank Public Platform And Consumer Contract](Archive-epics-pace-0020.md)
+- [pace-0028: Enable GitHub Pages Site Setup](Archive-epics-pace-0028.md)
+- [pace-0029: Restore Pages Artifact Ownership](Archive-epics-pace-0029.md)
+- [pace-0031: Broaden Hyper-Dank Platform Primitives](Archive-epics-pace-0031.md)
+- [pace-0039: Restore Walk History Table Layout](Archive-epics-pace-0039.md)
+- [pace-0040: Restore Railway Docker Workspace Build](Archive-epics-pace-0040.md)
+- [pace-0041: Improve Public Docs, Storybook, and Demo Review Flow](Archive-epics-pace-0041.md)
+- [pace-0050: Make Hyper-Dank App-Builder Ready](Archive-epics-pace-0050.md)
+- [pace-0060: Make Consumer Docs And Storybook Persuasive](Archive-epics-pace-0060.md)

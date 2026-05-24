@@ -1,0 +1,99 @@
+# pace-0033: Add Broader Shared Component Primitives
+
+> Historical archive. GitHub Issues and the Hyper-Dank Project are the operational source of truth for current work.
+
+Source in repository history: [docs/tickets/pace-0033.md](https://github.com/Macavitymadcap/hyper-dank/blob/main/docs/tickets/pace-0033.md)
+
+---
+
+# pace-0033: Add Broader Shared Component Primitives
+
+## Header
+
+| Field | Value |
+| --- | --- |
+| Ticket | `pace-0033` |
+| Branch | `pace-0033` |
+| Parent Epic | `pace-0031` |
+| Base Branch | `pace-0031` |
+| Status | Implemented |
+| Theme | Cross-app component primitives |
+| Milestones | 2 implementation slices |
+| Primary stack | Hono JSX, CSS, Storybook, Bun tests |
+| Owner | `@Macavitymadcap` |
+| Target PR | [#37](https://github.com/Macavitymadcap/pace-calculator/pull/37) |
+| Last updated | 2026-05-18 |
+
+## Summary
+
+Broaden `@macavitymadcap/hyper-dank-ui` so future Hyper-Dank apps can compose common server
+app, blog, dashboard, and Character Sheet surfaces without copying app-specific component code.
+
+## Goals
+
+- Add reusable primitives for layout/navigation, richer forms, data display, and feedback states.
+- Keep component names generic and semantic rather than app-domain specific.
+- Export new components and types through the package root with CSS class contracts and tests.
+- Add Storybook coverage for representative blog, dashboard, static-demo, and Character Sheet-like
+  compositions.
+- Fold in the shared walk-history table sizing polish identified during `pace-0032` discovery so
+  mixed-content tables balance cleanly on both desktop and mobile layouts.
+
+## Non-Goals
+
+- No Character Sheet runtime import migration.
+- No app-specific organisms such as character stat blocks, walk tables, or blog post renderers.
+- No visual redesign of Walking Pace.
+
+## Milestones
+
+| # | Commit Theme | Scope | Acceptance Criteria |
+| --- | --- | --- | --- |
+| 1 | `feat(components): add app structure primitives` | Shell, navigation, feedback, and form primitives | Components export typed props, render semantic HTML, and have unit tests |
+| 2 | `feat(storybook): document cross-app component states` | Storybook stories and CSS contract tests | Stories cover blog, dashboard, static-demo, and Character Sheet-like layouts |
+
+## Affected Components
+
+| Component / Area | Change Type | Notes | Verification |
+| --- | --- | --- | --- |
+| App composition | Modified | Walking Pace may adopt a small subset only when it clarifies existing code | Existing app tests |
+| Data layer | N/A | No persistence changes | N/A |
+| UI components | Added / Modified | New exports in `libs/components`, plus additive `ScrollableTable` sizing ergonomics | Component tests, Storybook build |
+| Auth / permissions | N/A | Components stay permission-agnostic | N/A |
+| Scripts / tooling | N/A | No script extraction in this ticket | N/A |
+| Deployment | N/A | No deploy changes | N/A |
+| Documentation | Modified | README and Storybook docs list new exports | `bun run check` |
+
+## Component Groups
+
+| Group | Candidate Primitives | Example Consumers |
+| --- | --- | --- |
+| Layout | `AppShell`, `PageHeader`, `SectionHeader`, `ContentGrid` | Server apps, dashboards, blogs |
+| Navigation | `Tabs`, `Breadcrumbs`, `SkipLink`, `ActionBar` | Character Sheet tabs, docs/blog navigation, admin tools |
+| Forms | `Fieldset`, `ValidationSummary`, `SegmentedControl`, `InlineEditForm` | Character Sheet editing, admin tools, filters |
+| Data display | `KeyValueGrid`, `StatBlock`, `TimelineList`, `EmptyState` | Character Sheet, dashboards, static demos |
+| Feedback | `Notice`, `StatusSummary`, `ProgressList` | Form errors, verification pages, admin workflows |
+
+## Discovery Follow-on
+
+This ticket also owns a narrow refinement to the existing shared `ScrollableTable` primitive:
+
+- add an additive column-sizing surface so consumers can express desktop and mobile widths per
+  column without replacing the semantic table shell
+- retune the Walking Pace walk-history table and static demo to use the new sizing surface
+- keep date/time cells readable as a stable two-line block and preserve enough width for compact
+  action buttons across desktop and mobile viewports
+
+## Test Matrix
+
+| Area | Test Layer | Expected Coverage |
+| --- | --- | --- |
+| Component rendering | Unit | Semantic HTML, class/data contracts, HTMX attributes where applicable |
+| Package exports | Unit/static | Root export boundary includes new components and types |
+| CSS contract | Unit/static | Baseline selectors and variants are protected |
+| Storybook | Build/browser | New stories compile and render |
+
+## Assumptions
+
+- Final component names may change during implementation if ticket discovery finds clearer local
+  vocabulary.

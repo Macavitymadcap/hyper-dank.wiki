@@ -1,0 +1,70 @@
+# pace-0003: Epic and Ticket Branch Flow
+
+> Historical archive. GitHub Issues and the Hyper-Dank Project are the operational source of truth for current work.
+
+Source in repository history: [docs/epics/pace-0003.md](https://github.com/Macavitymadcap/hyper-dank/blob/main/docs/epics/pace-0003.md)
+
+---
+
+# pace-0003: Epic and Ticket Branch Flow
+
+## Header
+
+| Field | Value |
+| --- | --- |
+| Epic | `pace-0003` |
+| Branch | `pace-0003` |
+| Status | Implemented |
+| Theme | Epic planning branches and ticket implementation branches |
+| Ticket Branches | `pace-0004` |
+| Owner | `@Macavitymadcap` |
+| Target PR | [#9](https://github.com/Macavitymadcap/pace-calculator/pull/9) |
+| Last updated | 2026-05-17 |
+
+## Summary
+
+Update the repository workflow so planned work starts on an epic branch, ticket implementation branches are created from that epic branch, and completed ticket branches merge back into the epic before the epic lands on `main`.
+
+## Goals
+
+- Document the epic-and-ticket branch workflow.
+- Add reusable epic and ticket planning templates.
+- Validate pull request branch relationships in GitHub Actions.
+- Keep `main` protected as the final integration branch for completed epics.
+
+## Non-Goals
+
+- No automated branch creation scripts in this epic.
+- No changes to Conventional Commit title validation.
+- No changes to release-please publishing behaviour.
+
+## Ticket Plan
+
+| Ticket | Branch | Scope | Acceptance Criteria |
+| --- | --- | --- | --- |
+| `pace-0004` | `pace-0004` | Implement workflow docs, templates, branch-flow validation, and protection config updates | Docs describe the flow, branch-flow validates epic/ticket PRs, and checks pass |
+
+## Architecture Notes
+
+The branch-flow check is implemented as a GitHub Actions workflow so it runs where pull request base/head refs are authoritative. It validates branch names and required planning docs without adding runtime application code.
+
+## Integration Plan
+
+- Landed on `main` through PR [#9](https://github.com/Macavitymadcap/pace-calculator/pull/9)
+  as the squashed commit `3f21fc9`.
+- The epic branch-flow policy is now documented in `CONTRIBUTING.md` and enforced by the
+  `branch-flow` GitHub Actions check.
+- Keep future implementation work aligned with the epic branch and ticket branch relationship
+  described here.
+
+## Verification
+
+- `bun run check`
+- `bun run typecheck`
+- Local branch-flow simulation for expected pass and fail cases.
+
+## Assumptions
+
+- Branch names use the `pace-0000` format.
+- Release-please branches may continue to target `main` directly.
+- Epic branches are temporary integration branches, not long-lived release branches.

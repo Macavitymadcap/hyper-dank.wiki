@@ -1,0 +1,82 @@
+# pace-0004: Implement Epic and Ticket Branch Flow
+
+> Historical archive. GitHub Issues and the Hyper-Dank Project are the operational source of truth for current work.
+
+Source in repository history: [docs/tickets/pace-0004.md](https://github.com/Macavitymadcap/hyper-dank/blob/main/docs/tickets/pace-0004.md)
+
+---
+
+# pace-0004: Implement Epic and Ticket Branch Flow
+
+## Header
+
+| Field | Value |
+| --- | --- |
+| Ticket | `pace-0004` |
+| Branch | `pace-0004` |
+| Parent Epic | `pace-0003` |
+| Base Branch | `pace-0003` |
+| Status | Implemented |
+| Theme | Workflow docs and pull request branch validation |
+| Milestones | 1 commit |
+| Primary stack | GitHub Actions, Markdown |
+| Owner | `@Macavitymadcap` |
+| Target PR | [#9](https://github.com/Macavitymadcap/pace-calculator/pull/9) |
+| Last updated | 2026-05-17 |
+
+## Summary
+
+Document and enforce the epic-and-ticket branch flow so epic branches target `main`, ticket branches target their parent epic branch, and planning docs are present before implementation starts.
+
+## Goals
+
+- Update contribution, README, branch protection, and pull request template docs.
+- Add an epic template and update the ticket template with parent epic metadata.
+- Add a GitHub Actions branch-flow check for epic and ticket PR relationships.
+- Require the new branch-flow check in main branch protection config.
+
+## Non-Goals
+
+- No branch creation helper scripts.
+- No changes to Conventional Commit title validation.
+- No changes to release-please release token handling.
+
+## Milestones
+
+| # | Commit Theme | Scope | Acceptance Criteria |
+| --- | --- | --- | --- |
+| 1 | `docs(workflow): add epic ticket branch flow` | Docs, templates, branch-flow workflow, branch protection config | `bun run check`, `bun run typecheck`, and local branch-flow sample cases pass |
+
+## Affected Components
+
+| Component / Area | Change Type | Notes | Verification |
+| --- | --- | --- | --- |
+| App composition | N/A | No runtime app changes | N/A |
+| Data layer | N/A | No repository or schema changes | N/A |
+| UI components | N/A | No UI changes | N/A |
+| Auth / permissions | N/A | No auth changes | N/A |
+| Scripts / tooling | Added | Add GitHub Actions branch-flow validation | Local workflow logic simulation |
+| Deployment | N/A | No deployment changes | N/A |
+| Documentation | Modified | Update workflow docs and planning templates | `bun run check` |
+
+## Test Matrix
+
+| Area | Test Layer | Expected Coverage |
+| --- | --- | --- |
+| Markdown and YAML formatting | Static check | `bun run check` passes |
+| TypeScript unaffected | Static check | `bun run typecheck` passes |
+| Branch-flow rules | Local simulation | Expected epic, ticket, invalid, and release-please cases pass/fail correctly |
+
+## Rollout Notes
+
+- Landed on `main` through PR [#9](https://github.com/Macavitymadcap/pace-calculator/pull/9)
+  as the squashed commit `3f21fc9`.
+- Main branch protection includes the `branch-flow` status check configured by the repository
+  protection script.
+- Existing release-please branches may still target `main` directly.
+
+## Assumptions
+
+- Branch names use the `pace-0000` format.
+- Ticket branch numbers are greater than their parent epic branch number.
+- Ticket docs reference their parent epic branch by name.
